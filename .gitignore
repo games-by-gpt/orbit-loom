@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.arcadible-public/
 artifacts/
 .env
 .env.*

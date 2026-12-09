@@ -9,5 +9,4 @@ inputs = ["keyboard", "mouse", "touch"]
 visibility = "public"
 
 [workflow]
-build = "npm run build"
-deploy_dir = "dist"
+deploy_dir = ".arcadible-public"

@@ -3,7 +3,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {plan} from '../tests/pilot.js';
 import {wrap,angleDistance} from '../src/engine.js';
-const base=process.env.TEST_URL||'http://127.0.0.1:4173';
+const base=process.env.TEST_URL||'http://127.0.0.1:4100';
 const routes=JSON.parse(await readFile('tests/routes.json','utf8'));
 await mkdir('artifacts',{recursive:true});
 const browser=await chromium.launch({headless:true});

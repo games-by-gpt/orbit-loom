@@ -1,0 +1,20 @@
+# Working on Orbit Loom
+
+Orbit Loom is a Canvas 2D game for Arcadible. The npm-based starters are the reference for packaging. Consult the current developer docs for the area you are changing. Each page is available as Markdown. [Docs index](https://developer.arcadible.com/llms.txt) · [Starters](https://github.com/arcadible/starters)
+
+## Build and test
+
+Use Node.js 24+, npm, and the Arcadible CLI. Run `npm ci` from the root to install the lockfile, then `arc serve` to build and play in the sandbox. Open its **Play** address for the host integration and its **Game only** address for the automated playthrough. Rebuild with `npm run build` after an edit.
+
+- Edit the simulation in `src/engine.js`, drawing in `src/render.js`, and controls, audio, and SDK lifecycle in `src/main.js`. The build recreates `.arcadible-public/` from `src/` with `index.html` at its root. Reserve `/arcadible/` for the platform. [Runtime](https://developer.arcadible.com/references/runtime.md) · [Game guidelines](https://developer.arcadible.com/build/best-practices.md)
+- Import `arcadible` from the pinned npm package and bundle it with esbuild. Call `init({ splash: true })` as the module starts. Load the save, draw the first frame, then await `splash.hide()` before accepting input. [Initialization](https://developer.arcadible.com/build/initialization.md)
+- On SDK pause, stop frames, silence audio, block input, and return the promise for pending saves. Resume to the game's pause menu during a run so the player can choose when to move. Browser visibility and blur fallbacks apply to standalone play. [Pausing](https://developer.arcadible.com/build/pausing.md)
+- Keep the game UUID, handle, and `progress-v1` save name stable. In `src/progress.js`, the released JSON contains a zero-based `unlocked` index, per-chart `best` records with `medal` and `time`, and a `muted` boolean. A failed read must leave the stored save intact. Run compatibility tests with data from the released game. [Saves](https://developer.arcadible.com/build/saves.md) · [SDK save reference](https://developer.arcadible.com/references/arcadible-sdk/saves.md)
+- Run `npm test` for simulation, route, and save regressions. With `arc serve` running, install Chromium and run `npm run test:browser` as described in the README. For platform changes, exercise the Play address and a staging build too. [Testing](https://developer.arcadible.com/build/testing.md)
+
+## Store and releases
+
+- The README's first heading, tagline, bio, and text between the two horizontal rules feed the store listing. Keep contributor notes after the second rule. The store art and gallery are in `.arcadible/`. Run `arc validate` after editing the README, art, or manifest, and `arc inspect` to see the result. [Store Markdown](https://developer.arcadible.com/references/arcadible-markdown.md) · [Manifest](https://developer.arcadible.com/references/arcadible-manifest.md) · [Screenshots](https://developer.arcadible.com/publish/screenshots.md)
+- `arcadible.toml` declares the existing game's identity, public visibility, inputs, orientation and deploy directory. Set each release version in `package.json` and its lockfile. The CLI infers `npm run build` from the package. Keep the game playable on keyboard, mouse, and touch.
+- Test a prerelease on staging with `arc deploy`. Publish a stable production version when a release is requested. `arc deploy` waits for publication. Verify the existing store and play URLs and read an earlier production save on the same device. [Releases](https://developer.arcadible.com/publish/releases.md) · [CLI](https://developer.arcadible.com/references/arcadible-cli.md)
+- GitHub checks run tests, validate the store, and build on Node 24. The separate tag-triggered `arcadible-release.yml` calls Arcadible's reusable release workflow. Once the repository is connected in Studio, use `arc deploy git` from a clean checkout to release the tagged commit. [Deploying from GitHub](https://developer.arcadible.com/publish/deploying-from-github.md)
