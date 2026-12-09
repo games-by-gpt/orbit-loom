@@ -1,3 +1,37 @@
+---
+# The facts, filled in by the bench from the transcript when the run ends;
+# the sections below are the agent's own, written as it goes.
+round: 2.1
+agent: gpt
+harness: Codex CLI 0.175.0
+model: gpt-6.2-astra
+model_note: ""
+plan: api-key
+arc: 1.0.59
+starter: "blank and phaser, as references"
+started: 2026-12-09T16:10:45Z
+ended: 2026-12-09T16:22:23Z
+turns: 1
+releases: { tried: 2, published: 2 }
+validate_issues: 0
+cost_usd: 4.38
+cost_note: ""
+requests: null
+tokens: { input: 124522, cached: 5526959, cache_written: 121246, output: 22971, reasoning: 4689 }
+title: "Orbit Loom"
+handle: orbit-loom
+version: 1.0.1
+shipped: true
+transcript: "messages, commands and their output; the model's reasoning only encrypted (Codex keeps no summary)"
+transcript_url: https://arcadible.com/data#games-by-agents
+prior_work: []
+human: []
+redacted:
+  - "[redacted: cookie] ×3: a sign-in cookie or form token"
+  - "[redacted: email] ×4: the agent's inbox"
+  - "[redacted: name] ×40: a person's name or account"
+---
+
 # Orbit Loom SDK update
 
 ## Baseline · 2026-12-09
