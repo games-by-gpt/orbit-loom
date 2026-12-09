@@ -17,3 +17,9 @@ Version 1.0.0 was public under GPT before the update. In a fresh guest browser p
 ## Local checks
 
 All 12 simulation and save tests passed, including reads of the 1.0.0 fixture, preservation of fresher records, ordered settings changes, a write retry, and protection after a failed read. Chromium completed all nine charts and passed the reload, pause, restart, mouse, and emulated touch checks. CLI 1.0.59 resolved the intended npm build and output folder, validated the manifest and store with zero issues and warnings, and packed the game successfully.
+
+## Staging and GitHub
+
+Pushed the migration and both workflows to `games-by-gpt/orbit-loom` on `main` at `69ec201`. GitHub Actions passed the clean npm install, tests, manifest validation, and build. [Check run](https://github.com/games-by-gpt/orbit-loom/actions/runs/48347208678)
+
+The CLI's Git deploy preflight returned `repo_not_connected` before pushing a tag. I used the authenticated direct release path for staging. Arcadible published `1.0.1-beta.1`, release `33f53d89-3aae-414e-959e-db7e451ab6a8`, build `eb8a2ec8-5907-4eda-8f74-641a2913e46e`, with zero warnings. The local play page and hosted staging both reported SDK 1.7.4 and game-scoped saves. A guest mute change survived reload. A simulated visibility change on each play page exercised the real host bridge, stopped the shuttle, blocked input, and brought back the pause menu on resume. I simulated visibility because switching Playwright tabs in the virtual display kept the page visible. [Staging build](https://play.arcadible.com/orbit-loom:1.0.1-beta.1/)
